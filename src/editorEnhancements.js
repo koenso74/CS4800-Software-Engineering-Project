@@ -183,8 +183,10 @@ document.addEventListener('click', async event => {
     resultBox.innerHTML = `<b>${result.passed ? '✓ ' : '○ '}${result.message}</b>${result.tests !== undefined ? `<span>${result.tests}/${result.total} tests passed</span>` : ''}${cases}${output}${comparison}`;
     if (result.adaptiveHint) {
       const feedback = result.adaptiveHint;
-      const languageHint = feedback.languageHint ? `<div class="adaptive-tier adaptive-tier-four"><span class="adaptive-badge">TIER 4 · ${escapeHtml(languageName)} BRIDGE</span><p>${escapeHtml(feedback.languageHint)}</p></div>` : '';
+      const languageHint = feedback.languageHint ? `<div class="adaptive-tier-four-wrap"><button type="button" class="adaptive-reveal">Show Tier 4 · ${escapeHtml(languageName)} help</button><div class="adaptive-tier adaptive-tier-four" hidden><span class="adaptive-badge">TIER 4 · ${escapeHtml(languageName)} BRIDGE</span><p>${escapeHtml(feedback.languageHint)}</p></div></div>` : '';
       resultBox.insertAdjacentHTML('beforeend', `<div class="adaptive-hint"><div class="adaptive-tier adaptive-tier-three"><span class="adaptive-badge">TIER 3 · UNDERSTAND THE MISTAKE</span><p>${escapeHtml(feedback.text)}</p></div>${languageHint}<p class="adaptive-note">Tier 3 explains the idea. Tier 4 shows how that idea looks in your selected language.</p></div>`);
+      const revealButton = resultBox.querySelector('.adaptive-reveal');
+      revealButton?.addEventListener('click', () => { revealButton.hidden = true; const tierFour = resultBox.querySelector('.adaptive-tier-four'); if (tierFour) tierFour.hidden = false; });
       const events = JSON.parse(localStorage.getItem('cc_hint_events') || '[]');
       events.push({ slug, language, tier: feedback.tier, bucket: feedback.bucket, outcome: 'shown', at: new Date().toISOString() });
       localStorage.setItem('cc_hint_events', JSON.stringify(events.slice(-100)));
