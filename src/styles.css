@@ -339,6 +339,9 @@ html[data-theme='dark'] .empty-state{color:#a9b8ad}
 html[data-theme='dark'] .test-case{border-color:#5a6a5d;color:#e2eee1}
 html[data-theme='dark'] .test-case code{background:#101a14;color:#d6eea9;border:1px solid #526b55}
 html[data-theme='dark'] .runner-output{background:#101a14;color:#d6eea9;border:1px solid #526b55}
+html[data-theme='dark'] .result .runner-output,
+html[data-theme='dark'] .result pre.runner-output{background:#0b130e !important;color:#efffd0 !important;border:1px solid #5d7a60 !important;-webkit-text-fill-color:#efffd0}
+html[data-theme='dark'] .result .test-case code{background:#0b130e !important;color:#efffd0 !important;border:1px solid #5d7a60 !important;-webkit-text-fill-color:#efffd0}
 .auth-divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:#89958c;font:11px 'DM Mono',monospace;text-transform:uppercase}
 .auth-divider:before,.auth-divider:after{content:'';height:1px;flex:1;background:#e0e8dc}
 .google-signin{display:flex;justify-content:center;min-height:40px;margin-bottom:12px}
