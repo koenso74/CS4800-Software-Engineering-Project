@@ -77,3 +77,13 @@ test('does not expose solutions and returns visible cases for empty submissions'
   assert.equal(run.data.total, 4);
   assert.equal(run.data.tests, 0);
 });
+
+test('exposes the reviewed adaptive hint ladder without exposing solutions', async () => {
+  const detail = await request('/api/problems/sum-of-array');
+  assert.equal(detail.response.status, 200);
+  assert.equal(detail.data.pattern, 'accumulator');
+  assert.equal(detail.data.hintTiers.length, 4);
+  assert.equal(detail.data.hintTiers[2].kind, 'error_targeted');
+  assert.equal(detail.data.hintTiers[3].language.python.includes('total = 0'), true);
+  assert.equal(detail.data.solution, undefined);
+});

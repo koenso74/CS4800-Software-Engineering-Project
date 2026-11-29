@@ -181,6 +181,19 @@ document.addEventListener('click', async event => {
     const exampleSolution = selectedLanguage === 'python' ? pythonSolutions[slug] : languageSolutions[selectedLanguage]?.[slug] || result.solution;
     const comparison = result.passed && exampleSolution ? `<details class="solution-comparison" open><summary>Best solution in ${escapeHtml(languageName)}: how it works</summary><div class="solution-teaching"><p class="solution-label">Why this example</p><p>${escapeHtml(result.explanation || 'This solution visits the input and builds the answer step by step.')}</p>${result.complexity ? `<p class="solution-complexity"><strong>Complexity:</strong> ${escapeHtml(result.complexity)}</p>` : ''}<p class="solution-label">Example ${escapeHtml(languageName)} solution</p><pre>${escapeHtml(exampleSolution)}</pre><p class="solution-tip">There can be many correct solutions. This is one clear reference approach; your code can look different and still be correct.</p></div></details>` : '';
     resultBox.innerHTML = `<b>${result.passed ? '✓ ' : '○ '}${result.message}</b>${result.tests !== undefined ? `<span>${result.tests}/${result.total} tests passed</span>` : ''}${cases}${output}${comparison}`;
+    if (result.adaptiveHint) {
+      const feedback = result.adaptiveHint;
+      const languageHint = feedback.languageHint ? `<p class="adaptive-language"><strong>${escapeHtml(languageName)} bridge:</strong> ${escapeHtml(feedback.languageHint)}</p>` : '';
+      resultBox.insertAdjacentHTML('beforeend', `<div class="adaptive-hint"><span class="adaptive-badge">NEXT HINT · TIER ${feedback.tier}</span><p>${escapeHtml(feedback.text)}</p>${languageHint}</div>`);
+      const events = JSON.parse(localStorage.getItem('cc_hint_events') || '[]');
+      events.push({ slug, language, tier: feedback.tier, bucket: feedback.bucket, outcome: 'shown', at: new Date().toISOString() });
+      localStorage.setItem('cc_hint_events', JSON.stringify(events.slice(-100)));
+    }
+    if (result.passed) {
+      const events = JSON.parse(localStorage.getItem('cc_hint_events') || '[]');
+      events.push({ slug, language, outcome: 'solved', at: new Date().toISOString() });
+      localStorage.setItem('cc_hint_events', JSON.stringify(events.slice(-100)));
+    }
   } catch { window.alert('The code runner is unavailable. Please try again in a moment.'); }
   button.disabled = false;
   button.firstChild.textContent = 'Run code ';
