@@ -183,8 +183,8 @@ document.addEventListener('click', async event => {
     resultBox.innerHTML = `<b>${result.passed ? '✓ ' : '○ '}${result.message}</b>${result.tests !== undefined ? `<span>${result.tests}/${result.total} tests passed</span>` : ''}${cases}${output}${comparison}`;
     if (result.adaptiveHint) {
       const feedback = result.adaptiveHint;
-      const languageHint = feedback.languageHint ? `<p class="adaptive-language"><strong>${escapeHtml(languageName)} bridge:</strong> ${escapeHtml(feedback.languageHint)}</p>` : '';
-      resultBox.insertAdjacentHTML('beforeend', `<div class="adaptive-hint"><span class="adaptive-badge">ADAPTIVE HINT · TIER ${feedback.tier}</span><p>${escapeHtml(feedback.text)}</p>${languageHint}</div>`);
+      const languageHint = feedback.languageHint ? `<div class="adaptive-tier adaptive-tier-four"><span class="adaptive-badge">TIER 4 · ${escapeHtml(languageName)} BRIDGE</span><p>${escapeHtml(feedback.languageHint)}</p></div>` : '';
+      resultBox.insertAdjacentHTML('beforeend', `<div class="adaptive-hint"><div class="adaptive-tier adaptive-tier-three"><span class="adaptive-badge">TIER 3 · UNDERSTAND THE MISTAKE</span><p>${escapeHtml(feedback.text)}</p></div>${languageHint}<p class="adaptive-note">Tier 3 explains the idea. Tier 4 shows how that idea looks in your selected language.</p></div>`);
       const events = JSON.parse(localStorage.getItem('cc_hint_events') || '[]');
       events.push({ slug, language, tier: feedback.tier, bucket: feedback.bucket, outcome: 'shown', at: new Date().toISOString() });
       localStorage.setItem('cc_hint_events', JSON.stringify(events.slice(-100)));
