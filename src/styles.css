@@ -244,6 +244,21 @@ nav{padding-left:clamp(16px,4vw,80px);padding-right:clamp(16px,4vw,80px)}
   .stats b{font-size:25px}
 }
 
+/* Short desktop windows need normal document flow instead of a squeezed hero. */
+@media (min-width:761px) and (max-height:920px){
+  main:has(.hero){height:auto;min-height:calc(100dvh - 88px);max-height:none;overflow:visible}
+  main:has(.hero) .hero{flex:none;min-height:0;padding-top:30px;padding-bottom:38px}
+  main:has(.hero) .feature-row{flex:none;padding-top:28px;padding-bottom:28px}
+}
+
+@media (min-width:761px) and (max-height:760px){
+  main:has(.hero) .hero{padding-top:22px;padding-bottom:28px;gap:42px}
+  main:has(.hero) .hero h1{font-size:clamp(44px,5vw,58px);margin-bottom:17px}
+  main:has(.hero) .hero p{font-size:16px;line-height:1.5}
+  main:has(.hero) .actions{margin-top:24px}
+  main:has(.hero) .hero-card{padding:18px}
+}
+
 /* Persistent dark theme for every application surface. */
 html[data-theme='dark']{color-scheme:dark}
 .theme-toggle{width:36px;height:36px;display:inline-grid;place-items:center;border:1px solid #ced5c9;border-radius:50%;background:#fff;color:#56615c;font-size:18px;line-height:1;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
