@@ -160,8 +160,9 @@ document.addEventListener('click', async event => {
   event.preventDefault();
   event.stopImmediatePropagation();
   const editor = document.querySelector('.editor');
-  const language = document.querySelector('.language-select')?.value || 'javascript';
   const slug = window.location.pathname.split('/').filter(Boolean).pop();
+  const savedLanguage = localStorage.getItem(`cc_language_v2_${slug}`) || 'python';
+  const language = document.querySelector('.language-select')?.value || savedLanguage;
   button.disabled = true;
   button.dataset.originalLabel = button.textContent;
   button.firstChild.textContent = 'Running… ';
