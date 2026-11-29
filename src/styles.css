@@ -346,6 +346,7 @@ html[data-theme='dark'] .result .test-case code{background:#0b130e !important;co
 .auth-divider:before,.auth-divider:after{content:'';height:1px;flex:1;background:#e0e8dc}
 .google-signin{display:flex;justify-content:center;min-height:40px;margin-bottom:12px}
 html[data-theme='dark'] .auth-divider:before,html[data-theme='dark'] .auth-divider:after{background:#405344}
+html[data-theme='dark'] .google-signin{background:#0b130e;border-radius:6px}
 .adaptive-hint{margin-top:16px;padding:14px 16px;border:1px solid #b7cc8c;border-radius:12px;background:#f3f8e8;color:#263527}
 .adaptive-badge{display:block;color:#617b28;font:11px 'DM Mono',monospace;letter-spacing:.08em}
 .adaptive-hint p{margin:7px 0 0;line-height:1.5}
