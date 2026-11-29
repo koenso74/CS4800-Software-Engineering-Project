@@ -184,7 +184,7 @@ document.addEventListener('click', async event => {
     if (result.adaptiveHint) {
       const feedback = result.adaptiveHint;
       const languageHint = feedback.languageHint ? `<p class="adaptive-language"><strong>${escapeHtml(languageName)} bridge:</strong> ${escapeHtml(feedback.languageHint)}</p>` : '';
-      resultBox.insertAdjacentHTML('beforeend', `<div class="adaptive-hint"><span class="adaptive-badge">NEXT HINT · TIER ${feedback.tier}</span><p>${escapeHtml(feedback.text)}</p>${languageHint}</div>`);
+      resultBox.insertAdjacentHTML('beforeend', `<div class="adaptive-hint"><span class="adaptive-badge">ADAPTIVE HINT · TIER ${feedback.tier}</span><p>${escapeHtml(feedback.text)}</p>${languageHint}</div>`);
       const events = JSON.parse(localStorage.getItem('cc_hint_events') || '[]');
       events.push({ slug, language, tier: feedback.tier, bucket: feedback.bucket, outcome: 'shown', at: new Date().toISOString() });
       localStorage.setItem('cc_hint_events', JSON.stringify(events.slice(-100)));
