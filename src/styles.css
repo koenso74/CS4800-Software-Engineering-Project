@@ -242,3 +242,74 @@ nav{padding-left:clamp(16px,4vw,80px);padding-right:clamp(16px,4vw,80px)}
   .stats div{padding:14px 11px}
   .stats b{font-size:25px}
 }
+
+/* Persistent dark theme for every application surface. */
+html[data-theme='dark']{color-scheme:dark}
+.theme-toggle{width:36px;height:36px;display:inline-grid;place-items:center;border:1px solid #ced5c9;border-radius:50%;background:#fff;color:#56615c;font-size:18px;line-height:1;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.theme-toggle:hover{border-color:#9eba63;color:#17231f;transform:translateY(-1px)}
+html[data-theme='dark'] body{background:#101612;color:#e8f0e6}
+html[data-theme='dark'] nav{border-color:#27352c}
+html[data-theme='dark'] .navlinks{color:#b5c3b8}
+html[data-theme='dark'] .navlinks a:hover{color:#f0f6ed}
+html[data-theme='dark'] .brandmark{background:#d6e86b;color:#17231f}
+html[data-theme='dark'] .navcta{border-color:#526258;background:#1a251e;color:#e8f0e6!important}
+html[data-theme='dark'] .theme-toggle{border-color:#526258;background:#1a251e;color:#e5efdc}
+html[data-theme='dark'] .avatar{background:#314238;color:#e8f0e6}
+html[data-theme='dark'] .account-menu{background:#1a251e;border-color:#384a3d;color:#b9c7bb;box-shadow:0 12px 28px #0008}
+html[data-theme='dark'] .account-menu strong{color:#f0f6ed}
+html[data-theme='dark'] .account-menu span{color:#94a69a}
+html[data-theme='dark'] .account-menu a,html[data-theme='dark'] .account-menu button{color:#b9c7bb}
+html[data-theme='dark'] .account-menu a:hover,html[data-theme='dark'] .account-menu button:hover{color:#f0f6ed}
+html[data-theme='dark'] .eyebrow{color:#a9c66b}
+html[data-theme='dark'] .hero h1,html[data-theme='dark'] h2{color:#edf5eb}
+html[data-theme='dark'] .hero h1 em{color:#b4d36f}
+html[data-theme='dark'] .hero p,html[data-theme='dark'] .page-head p,html[data-theme='dark'] .lead{color:#a9b8ad}
+html[data-theme='dark'] .textlink{color:#c1cec3;border-color:#607264}
+html[data-theme='dark'] .hero-card,html[data-theme='dark'] .problem-card,html[data-theme='dark'] .streak-chip,html[data-theme='dark'] .stats div,html[data-theme='dark'] .auth form,html[data-theme='dark'] .empty-state{background:#1a251e;border-color:#304136;box-shadow:0 16px 36px #00000024}
+html[data-theme='dark'] .hero-card h3,html[data-theme='dark'] .problem-card h3,html[data-theme='dark'] .next-card h3{color:#edf5eb}
+html[data-theme='dark'] .card-top,html[data-theme='dark'] .tiny,html[data-theme='dark'] .card-foot,html[data-theme='dark'] .problem-meta{color:#9caf9f}
+html[data-theme='dark'] .progressline,html[data-theme='dark'] .side-progress{background:#2d3b31}
+html[data-theme='dark'] .mini-code{background:#25342a;color:#c4d3c5}
+html[data-theme='dark'] .feature-row{background:#18221b}
+html[data-theme='dark'] .feature-row p,html[data-theme='dark'] .page-head p{color:#a9b8ad}
+html[data-theme='dark'] .filter-groups{background:#1a291f;border-color:#354b3a}
+html[data-theme='dark'] .filter-groups label{color:#b1d172}
+html[data-theme='dark'] .filter-groups .filters button,html[data-theme='dark'] .filters button{background:#1d2a21;border-color:#46594b;color:#c1cec3}
+html[data-theme='dark'] .filter-groups .filters button:hover,html[data-theme='dark'] .filters button:hover{border-color:#9fbe68;color:#f0f6ed}
+html[data-theme='dark'] .filter-groups .filters button.active,html[data-theme='dark'] .filters .active{background:#d6e86b;border-color:#d6e86b;color:#17231f}
+html[data-theme='dark'] .problem-card{border-color:#304136}
+html[data-theme='dark'] .problem-card:hover{border-color:#6d8c52;box-shadow:0 16px 32px #00000035}
+html[data-theme='dark'] .problem-card p{color:#a9b8ad}
+html[data-theme='dark'] .problem-meta{border-color:#304136}
+html[data-theme='dark'] .detail .back{background:#1a251e;border-color:#405344;color:#b9c7bb}
+html[data-theme='dark'] .detail .back:hover{border-color:#9fbe68;color:#f0f6ed}
+html[data-theme='dark'] .primer{background:#1c2b21;border-color:#6e9148}
+html[data-theme='dark'] .primer p,html[data-theme='dark'] .hint-intro{color:#c1cec3}
+html[data-theme='dark'] .editor-head{background:#223229;border-color:#415846;color:#e5efdc}
+html[data-theme='dark'] .language-select{background-color:#1a251e;border-color:#52695a;color:#d6e5d8}
+html[data-theme='dark'] .editor{border-color:#415846;background:#0c120e;color:#dbe9b7}
+html[data-theme='dark'] .run-note,html[data-theme='dark'] .side-section small{color:#9caf9f}
+html[data-theme='dark'] .result{background:#3b2b21;color:#f0bd91;border-color:#77533a}
+html[data-theme='dark'] .result.success{background:#263b25;color:#c6df94;border-color:#547345}
+html[data-theme='dark'] .detail aside .side-section{background:#1a251e;border-color:#304136;box-shadow:0 8px 22px #00000024}
+html[data-theme='dark'] .detail aside .hint{border-color:#304136;color:#a9b8ad}
+html[data-theme='dark'] .detail aside .hint.revealed{color:#e2eee2}
+html[data-theme='dark'] .side-quote{color:#aec486}
+html[data-theme='dark'] .next-card{background:#30452a;color:#edf5eb}
+html[data-theme='dark'] .next-card p{color:#c0d2b6}
+html[data-theme='dark'] .badges{background:#1c2b21;border-color:#354b3a}
+html[data-theme='dark'] .badge-card{background:#1a251e;border-color:#384a3d;color:#9caf9f}
+html[data-theme='dark'] .badge-card b{color:#b6c6b8}
+html[data-theme='dark'] .badge-card.unlocked{background:#243522;border-color:#607d48;color:#c3dc91}
+html[data-theme='dark'] .badge-card.unlocked b{color:#e0efc0}
+html[data-theme='dark'] .completed-list{background:#1a251e;border-color:#304136}
+html[data-theme='dark'] .completed-row{border-color:#304136}
+html[data-theme='dark'] .completed-row:hover{background:#223229}
+html[data-theme='dark'] .completed-row small,html[data-theme='dark'] .section-heading>span{color:#9caf9f}
+html[data-theme='dark'] .auth-copy p,html[data-theme='dark'] .switch{color:#a9b8ad}
+html[data-theme='dark'] .auth input{background:#111a14;border-color:#405344;color:#edf5eb}
+html[data-theme='dark'] .auth input::placeholder{color:#829487}
+html[data-theme='dark'] .solution-comparison{background:#1c2b21;border-color:#496044;color:#c1cec3}
+html[data-theme='dark'] .solution-comparison summary{color:#e0efc0}
+html[data-theme='dark'] .solution-teaching pre{background:#0c120e;border-color:#405846}
+html[data-theme='dark'] .empty-state{color:#a9b8ad}
