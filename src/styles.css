@@ -336,6 +336,9 @@ html[data-theme='dark'] .solution-teaching pre{background:#080d0a;color:#e5f4c5;
 html[data-theme='dark'] .solution-tip{color:#b5c6b8}
 html[data-theme='dark'] .solution-complexity{background:#263b25;border-color:#71934c;color:#d1e2bc}
 html[data-theme='dark'] .empty-state{color:#a9b8ad}
+html[data-theme='dark'] .test-case{border-color:#5a6a5d;color:#e2eee1}
+html[data-theme='dark'] .test-case code{background:#101a14;color:#d6eea9;border:1px solid #526b55}
+html[data-theme='dark'] .runner-output{background:#101a14;color:#d6eea9;border:1px solid #526b55}
 .auth-divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:#89958c;font:11px 'DM Mono',monospace;text-transform:uppercase}
 .auth-divider:before,.auth-divider:after{content:'';height:1px;flex:1;background:#e0e8dc}
 .google-signin{display:flex;justify-content:center;min-height:40px;margin-bottom:12px}
