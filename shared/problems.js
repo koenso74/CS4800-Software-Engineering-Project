@@ -32,6 +32,28 @@ const beginnerPrimers = {
 
 for (const problem of problems) problem.primer = beginnerPrimers[problem.slug] || problem.primer;
 
+const solutionGuides = {
+  'sum-of-array': ['Scan the array once while keeping a running total. This is simple, fast, and uses constant extra space.', 'O(n) time · O(1) extra space'],
+  'reverse-a-string': ['Read the characters in reverse order and build one new string. This avoids repeatedly moving an already-built string.', 'O(n) time · O(n) extra space'],
+  'fizzbuzz-simple': ['Check the combined condition first, then the individual conditions. Each number is visited once.', 'O(n) time · O(n) output space'],
+  'find-maximum': ['Keep the largest value seen so far and update it when a larger value appears. Negative numbers work because the first item is the initial candidate.', 'O(n) time · O(1) extra space'],
+  'palindrome-check': ['Create or inspect the reversed order of the string and compare it with the original. Matching means the string has mirror symmetry.', 'O(n) time · O(n) extra space'],
+  'count-vowels': ['Visit each character, classify it as a vowel or not, and increase the counter only for vowels.', 'O(n) time · O(1) extra space'],
+  factorial: ['Multiply a running result by each number from 2 through n. Starting at 1 also handles the base case 0!.', 'O(n) time · O(1) extra space'],
+  'count-words': ['Normalize the sentence into whitespace-separated pieces, then count those pieces. Empty or whitespace-only input has zero words.', 'O(n) time · O(n) extra space'],
+  'remove-duplicates': ['Track values in a set and append a value only the first time it appears. The output keeps the original order.', 'O(n) expected time · O(n) extra space'],
+  'two-sum': ['Store each visited number with its index. For every new number, look up the complement needed to reach the target.', 'O(n) expected time · O(n) extra space'],
+  'linear-search': ['Check values from left to right and stop at the first match. This works even when the array is unsorted.', 'O(n) time · O(1) extra space'],
+  'sum-of-digits': ['Use base-10 arithmetic to read and remove one digit at a time until no digits remain.', 'O(d) time · O(1) extra space, where d is the number of digits'],
+  'valid-anagram': ['Count the characters in both strings and compare their frequencies. Character order does not matter, but each count must match.', 'O(n) expected time · O(k) extra space, where k is the character set size']
+};
+
+for (const problem of problems) {
+  const [explanation, complexity] = solutionGuides[problem.slug] || [];
+  if (explanation) problem.explanation = explanation;
+  if (complexity) problem.complexity = complexity;
+}
+
 export const visibleCases = {
   'sum-of-array': [['[1, 2, 3]', '6'], ['[]', '0'], ['[5]', '5'], ['[-1, 1, 0]', '0']],
   'reverse-a-string': [['"code"', '"edoc"'], ['""', '""'], ['"hello"', '"olleh"']],

@@ -135,6 +135,7 @@ body{font-size:16px;color:#1b2c26;background:#f7f9f5}nav{height:88px;border-bott
 .solution-teaching .solution-label{margin-top:14px;color:#65833f;font:700 11px 'DM Mono';letter-spacing:.08em;text-transform:uppercase}
 .solution-teaching pre{margin:10px 0 14px;max-height:360px;overflow:auto;border:1px solid #253d31;border-radius:9px;padding:16px;background:#17231f;color:#dbe7c1;font:13px/1.7 'DM Mono',monospace;white-space:pre-wrap}
 .solution-tip{font-size:13px;color:#718078}
+.solution-complexity{padding:10px 12px;border-left:3px solid #9db879;background:#eaf2e1;color:#52675a;font-size:13px}
 @media(max-width:480px){.solution-comparison{padding:16px}.solution-teaching pre{font-size:12px;padding:13px}}
 
 /* Give beginners more room to read the starter code and build an answer. */
@@ -312,4 +313,5 @@ html[data-theme='dark'] .auth input::placeholder{color:#829487}
 html[data-theme='dark'] .solution-comparison{background:#1c2b21;border-color:#496044;color:#c1cec3}
 html[data-theme='dark'] .solution-comparison summary{color:#e0efc0}
 html[data-theme='dark'] .solution-teaching pre{background:#0c120e;border-color:#405846}
+html[data-theme='dark'] .solution-complexity{background:#263b25;border-color:#71934c;color:#d1e2bc}
 html[data-theme='dark'] .empty-state{color:#a9b8ad}

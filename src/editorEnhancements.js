@@ -43,9 +43,9 @@ const additionalLanguageTemplates = {
 
 const pythonSolutions = {
   'sum-of-array': 'def sum_array(nums):\n    total = 0\n    for num in nums:\n        total += num\n    return total',
-  'reverse-a-string': 'def reverse_string(text):\n    result = ""\n    for char in text:\n        result = char + result\n    return result',
+  'reverse-a-string': 'def reverse_string(text):\n    return text[::-1]',
   'fizzbuzz-simple': 'def fizz_buzz(n):\n    result = []\n    for number in range(1, n + 1):\n        if number % 15 == 0:\n            result.append("FizzBuzz")\n        elif number % 3 == 0:\n            result.append("Fizz")\n        elif number % 5 == 0:\n            result.append("Buzz")\n        else:\n            result.append(number)\n    return result',
-  'find-maximum': 'def find_max(nums):\n    largest = nums[0]\n    for num in nums[1:]:\n        if num > largest:\n            largest = num\n    return largest',
+  'find-maximum': 'def find_max(nums):\n    largest = nums[0]\n    for num in nums:\n        if num > largest:\n            largest = num\n    return largest',
   'palindrome-check': 'def is_palindrome(text):\n    return text == text[::-1]',
   'count-vowels': 'def count_vowels(text):\n    vowels = "aeiou"\n    return sum(1 for char in text.lower() if char in vowels)',
   factorial: 'def factorial(n):\n    result = 1\n    for number in range(2, n + 1):\n        result *= number\n    return result',
@@ -54,7 +54,7 @@ const pythonSolutions = {
   'two-sum': 'def two_sum(nums, target):\n    seen = {}\n    for index, num in enumerate(nums):\n        needed = target - num\n        if needed in seen:\n            return [seen[needed], index]\n        seen[num] = index\n    return []',
   'linear-search': 'def linear_search(nums, target):\n    for index, num in enumerate(nums):\n        if num == target:\n            return index\n    return -1',
   'sum-of-digits': 'def sum_of_digits(n):\n    total = 0\n    while n > 0:\n        total += n % 10\n        n //= 10\n    return total',
-  'valid-anagram': 'def is_anagram(first, second):\n    return sorted(first) == sorted(second)'
+  'valid-anagram': 'def is_anagram(first, second):\n    if len(first) != len(second):\n        return False\n    counts = {}\n    for char in first:\n        counts[char] = counts.get(char, 0) + 1\n    for char in second:\n        if counts.get(char, 0) == 0:\n            return False\n        counts[char] -= 1\n    return True'
 };
 
 const languageSolutions = {
@@ -71,7 +71,7 @@ const languageSolutions = {
     'two-sum': 'static int[] twoSum(int[] nums, int target) {\n    Map<Integer, Integer> seen = new HashMap<>();\n    for (int i = 0; i < nums.length; i++) {\n        int needed = target - nums[i];\n        if (seen.containsKey(needed)) return new int[]{seen.get(needed), i};\n        seen.put(nums[i], i);\n    }\n    return new int[0];\n}',
     'linear-search': 'static int linearSearch(int[] nums, int target) {\n    for (int i = 0; i < nums.length; i++)\n        if (nums[i] == target) return i;\n    return -1;\n}',
     'sum-of-digits': 'static int sumOfDigits(int n) {\n    int total = 0;\n    while (n > 0) { total += n % 10; n /= 10; }\n    return total;\n}',
-    'valid-anagram': 'static boolean isAnagram(String first, String second) {\n    char[] firstChars = first.toCharArray();\n    char[] secondChars = second.toCharArray();\n    Arrays.sort(firstChars);\n    Arrays.sort(secondChars);\n    return Arrays.equals(firstChars, secondChars);\n}'
+    'valid-anagram': 'static boolean isAnagram(String first, String second) {\n    if (first.length() != second.length()) return false;\n    Map<Character, Integer> counts = new HashMap<>();\n    for (char ch : first.toCharArray()) counts.put(ch, counts.getOrDefault(ch, 0) + 1);\n    for (char ch : second.toCharArray()) {\n        int remaining = counts.getOrDefault(ch, 0);\n        if (remaining == 0) return false;\n        counts.put(ch, remaining - 1);\n    }\n    return true;\n}'
   },
   cpp: {
     'sum-of-array': 'int sumArray(const vector<int>& nums) {\n    int total = 0;\n    for (int num : nums) total += num;\n    return total;\n}',
@@ -82,11 +82,11 @@ const languageSolutions = {
     'count-vowels': 'int countVowels(string text) {\n    int count = 0;\n    for (char ch : text)\n        if (string("aeiouAEIOU").find(ch) != string::npos) count++;\n    return count;\n}',
     factorial: 'long long factorial(int n) {\n    long long result = 1;\n    for (int number = 2; number <= n; number++) result *= number;\n    return result;\n}',
     'count-words': 'int countWords(string sentence) {\n    stringstream words(sentence);\n    int count = 0;\n    string word;\n    while (words >> word) count++;\n    return count;\n}',
-    'remove-duplicates': 'vector<int> removeDuplicates(const vector<int>& nums) {\n    set<int> seen;\n    vector<int> result;\n    for (int num : nums)\n        if (seen.insert(num).second) result.push_back(num);\n    return result;\n}',
+    'remove-duplicates': 'vector<int> removeDuplicates(const vector<int>& nums) {\n    unordered_set<int> seen;\n    vector<int> result;\n    for (int num : nums)\n        if (seen.insert(num).second) result.push_back(num);\n    return result;\n}',
     'two-sum': 'vector<int> twoSum(const vector<int>& nums, int target) {\n    unordered_map<int, int> seen;\n    for (int i = 0; i < nums.size(); i++) {\n        int needed = target - nums[i];\n        if (seen.count(needed)) return {seen[needed], i};\n        seen[nums[i]] = i;\n    }\n    return {};\n}',
     'linear-search': 'int linearSearch(const vector<int>& nums, int target) {\n    for (int i = 0; i < nums.size(); i++)\n        if (nums[i] == target) return i;\n    return -1;\n}',
     'sum-of-digits': 'int sumOfDigits(int n) {\n    int total = 0;\n    while (n > 0) { total += n % 10; n /= 10; }\n    return total;\n}',
-    'valid-anagram': 'bool isAnagram(string first, string second) {\n    sort(first.begin(), first.end());\n    sort(second.begin(), second.end());\n    return first == second;\n}'
+    'valid-anagram': 'bool isAnagram(string first, string second) {\n    if (first.size() != second.size()) return false;\n    unordered_map<char, int> counts;\n    for (char ch : first) counts[ch]++;\n    for (char ch : second)\n        if (--counts[ch] < 0) return false;\n    return true;\n}'
   }
 };
 
@@ -179,7 +179,7 @@ document.addEventListener('click', async event => {
     const languageNames = Object.fromEntries(languages);
     const languageName = languageNames[selectedLanguage] || selectedLanguage;
     const exampleSolution = selectedLanguage === 'python' ? pythonSolutions[slug] : languageSolutions[selectedLanguage]?.[slug] || result.solution;
-    const comparison = result.passed && exampleSolution ? `<details class="solution-comparison" open><summary>Best solution in ${escapeHtml(languageName)}: how it works</summary><div class="solution-teaching"><p class="solution-label">The idea in plain English</p><p>${escapeHtml(result.explanation || 'This solution visits the input and builds the answer step by step.')}</p><p class="solution-label">Example ${escapeHtml(languageName)} solution</p><pre>${escapeHtml(exampleSolution)}</pre><p class="solution-tip">There can be many correct solutions. This is one clear reference approach; your code can look different and still be correct.</p></div></details>` : '';
+    const comparison = result.passed && exampleSolution ? `<details class="solution-comparison" open><summary>Best solution in ${escapeHtml(languageName)}: how it works</summary><div class="solution-teaching"><p class="solution-label">Why this example</p><p>${escapeHtml(result.explanation || 'This solution visits the input and builds the answer step by step.')}</p>${result.complexity ? `<p class="solution-complexity"><strong>Complexity:</strong> ${escapeHtml(result.complexity)}</p>` : ''}<p class="solution-label">Example ${escapeHtml(languageName)} solution</p><pre>${escapeHtml(exampleSolution)}</pre><p class="solution-tip">There can be many correct solutions. This is one clear reference approach; your code can look different and still be correct.</p></div></details>` : '';
     resultBox.innerHTML = `<b>${result.passed ? '✓ ' : '○ '}${result.message}</b>${result.tests !== undefined ? `<span>${result.tests}/${result.total} tests passed</span>` : ''}${cases}${output}${comparison}`;
   } catch { window.alert('The code runner is unavailable. Please try again in a moment.'); }
   button.disabled = false;
