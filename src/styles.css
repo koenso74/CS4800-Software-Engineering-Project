@@ -360,3 +360,4 @@ html[data-theme='dark'] .adaptive-tier-four{border-color:#405344}
 html[data-theme='dark'] .adaptive-reveal{border-color:#71934c;color:#c1df78}
 html[data-theme='dark'] .adaptive-reveal:hover{background:#263b25}
 html[data-theme='dark'] .adaptive-note{color:#a9bba9}
+.next-problem{margin-left:auto;white-space:nowrap}

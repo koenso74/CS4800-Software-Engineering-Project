@@ -1,3 +1,5 @@
+import { problems as problemCatalog } from '../shared/problems.js';
+
 const templates = {
   javascript: 'function solve(input) {\n  // your code here\n}',
   python: 'def solve(input):\n    # your code here\n    return input\n\nprint(solve("CodeClimb"))',
@@ -130,6 +132,21 @@ function installLanguagePicker() {
   label.replaceWith(select);
 }
 
+function installNextProblemButton() {
+  const actions = document.querySelector('.editor-actions');
+  const slug = window.location.pathname.split('/').filter(Boolean).pop();
+  if (!actions || !slug || slug === 'problems' || actions.querySelector('.next-problem')) return;
+  const index = problemCatalog.findIndex(problem => problem.slug === slug);
+  if (index < 0) return;
+  const next = problemCatalog[(index + 1) % problemCatalog.length];
+  const link = document.createElement('a');
+  link.className = 'primary next-problem';
+  link.href = `/problems/${next.slug}`;
+  link.textContent = 'Next question →';
+  link.setAttribute('aria-label', `Go to next question: ${next.title}`);
+  actions.after(link);
+}
+
 document.addEventListener('keydown', event => {
   const editor = event.target.closest?.('.editor');
   if (!editor || event.key !== 'Tab') return;
@@ -150,9 +167,10 @@ document.addEventListener('keydown', event => {
   editor.dispatchEvent(new Event('input', { bubbles: true }));
 });
 
-const observer = new MutationObserver(installLanguagePicker);
+const observer = new MutationObserver(() => { installLanguagePicker(); installNextProblemButton(); });
 observer.observe(document.body, { childList: true, subtree: true });
 installLanguagePicker();
+installNextProblemButton();
 
 document.addEventListener('click', async event => {
   const button = event.target.closest?.('.editor-actions .primary');
