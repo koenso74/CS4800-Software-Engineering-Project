@@ -132,21 +132,6 @@ function installLanguagePicker() {
   label.replaceWith(select);
 }
 
-function installNextProblemButton() {
-  const actions = document.querySelector('.editor-actions');
-  const slug = window.location.pathname.split('/').filter(Boolean).pop();
-  if (!actions || !slug || slug === 'problems' || actions.querySelector('.next-problem')) return;
-  const index = problemCatalog.findIndex(problem => problem.slug === slug);
-  if (index < 0) return;
-  const next = problemCatalog[(index + 1) % problemCatalog.length];
-  const link = document.createElement('a');
-  link.className = 'primary next-problem';
-  link.href = `/problems/${next.slug}`;
-  link.textContent = 'Next question →';
-  link.setAttribute('aria-label', `Go to next question: ${next.title}`);
-  actions.after(link);
-}
-
 document.addEventListener('keydown', event => {
   const editor = event.target.closest?.('.editor');
   if (!editor || event.key !== 'Tab') return;
@@ -167,10 +152,33 @@ document.addEventListener('keydown', event => {
   editor.dispatchEvent(new Event('input', { bubbles: true }));
 });
 
-const observer = new MutationObserver(() => { installLanguagePicker(); installNextProblemButton(); });
+const observer = new MutationObserver(installLanguagePicker);
 observer.observe(document.body, { childList: true, subtree: true });
 installLanguagePicker();
-installNextProblemButton();
+
+let nextButtonTimer;
+function installNextProblemButton() {
+  const actions = document.querySelector('.editor-actions');
+  const slug = window.location.pathname.split('/').filter(Boolean).pop();
+  if (!actions || !slug || slug === 'problems' || actions.querySelector('.next-problem')) return;
+  const index = problemCatalog.findIndex(problem => problem.slug === slug);
+  if (index < 0) return;
+  const next = problemCatalog[(index + 1) % problemCatalog.length];
+  const link = document.createElement('a');
+  link.className = 'primary next-problem';
+  link.href = `/problems/${next.slug}`;
+  link.textContent = 'Next question →';
+  link.setAttribute('aria-label', `Go to next question: ${next.title}`);
+  actions.after(link);
+}
+function scheduleNextProblemButton() {
+  clearTimeout(nextButtonTimer);
+  nextButtonTimer = setTimeout(installNextProblemButton, 0);
+}
+scheduleNextProblemButton();
+document.addEventListener('click', event => {
+  if (event.target.closest?.('a[href^="/problems/"]')) scheduleNextProblemButton();
+}, { passive: true });
 
 document.addEventListener('click', async event => {
   const button = event.target.closest?.('.editor-actions .primary');
